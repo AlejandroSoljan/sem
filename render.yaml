@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: sem
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_PIN
+        value: "1234"
+      - key: INSPECTOR_PIN
+        value: "2222"
+      - key: DATA_DIR
+        value: /var/data

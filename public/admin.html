@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · SEM Digital</title>
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="theme-color" content="#0f766e">
+</head>
+<body>
+  <header class="header">
+    <h1>Administrador</h1>
+    <p>Configuración, recaudación e infracciones</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Acceso admin</h2>
+      <div id="msg"></div>
+      <div class="grid grid-3">
+        <div>
+          <label>PIN admin</label>
+          <input id="pin" type="password" placeholder="PIN">
+        </div>
+        <div style="align-self:end">
+          <button onclick="cargarResumen()">Ingresar</button>
+        </div>
+        <div style="align-self:end">
+          <a id="exportLink" class="btn secondary" href="#">Exportar JSON</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <section class="card">
+        <h2>Resumen</h2>
+        <div class="grid grid-3" id="stats"></div>
+      </section>
+
+      <section class="card">
+        <h2>Configuración</h2>
+        <div class="grid grid-2">
+          <div>
+            <label>Localidad</label>
+            <input id="localidad">
+          </div>
+          <div>
+            <label>Moneda</label>
+            <input id="moneda">
+          </div>
+          <div>
+            <label>Tolerancia minutos</label>
+            <input id="toleranciaMinutos" type="number">
+          </div>
+          <div>
+            <label>Tiempo máximo general</label>
+            <input id="tiempoMaximoMinutos" type="number">
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <label>Horario visible</label>
+          <textarea id="horarioTexto"></textarea>
+        </div>
+        <button style="margin-top:12px" onclick="guardarConfig()">Guardar configuración</button>
+      </section>
+
+      <section class="card">
+        <h2>Zonas</h2>
+        <div class="grid grid-3">
+          <div>
+            <label>Nombre</label>
+            <input id="zonaNombre" placeholder="Zona Centro">
+          </div>
+          <div>
+            <label>Tarifa por hora</label>
+            <input id="zonaTarifa" type="number">
+          </div>
+          <div>
+            <label>Máximo minutos</label>
+            <input id="zonaMax" type="number" value="120">
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <label>Descripción</label>
+          <input id="zonaDesc">
+        </div>
+        <button style="margin-top:12px" onclick="crearZona()">Crear zona</button>
+
+        <div class="table-wrap" style="margin-top:16px">
+          <table>
+            <thead>
+              <tr>
+                <th>Zona</th>
+                <th>Tarifa</th>
+                <th>Máximo</th>
+                <th>Activa</th>
+              </tr>
+            </thead>
+            <tbody id="zonas"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Cargar saldo</h2>
+        <div class="grid grid-3">
+          <div>
+            <label>Teléfono usuario</label>
+            <input id="saldoTelefono">
+          </div>
+          <div>
+            <label>Importe</label>
+            <input id="saldoImporte" type="number">
+          </div>
+          <div style="align-self:end">
+            <button onclick="cargarSaldo()">Cargar saldo</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Últimos estacionamientos</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Patente</th>
+                <th>Zona</th>
+                <th>Costo</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="estacionamientos"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Últimas infracciones</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Patente</th>
+                <th>Motivo</th>
+                <th>Estado</th>
+                <th>Ubicación</th>
+              </tr>
+            </thead>
+            <tbody id="infracciones"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <nav class="footer-nav">
+      <a href="/">Conductor</a>
+      <a href="/inspector">Inspector</a>
+      <a href="/admin">Admin</a>
+    </nav>
+  </main>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

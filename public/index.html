@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEM Digital</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="theme-color" content="#0f766e">
+</head>
+<body>
+  <header class="header">
+    <h1>SEM Digital</h1>
+    <p>Estacionamiento medido desde el celular</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Conductor</h2>
+      <div id="msg"></div>
+
+      <div class="grid grid-3">
+        <div>
+          <label>Nombre</label>
+          <input id="nombre" placeholder="Ej: Alejandro">
+        </div>
+        <div>
+          <label>Teléfono</label>
+          <input id="telefono" placeholder="Ej: 3462514448">
+        </div>
+        <div>
+          <label>Patente</label>
+          <input id="patente" placeholder="Ej: AB123CD">
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <button onclick="registrar()">Ingresar / registrar</button>
+        <button class="secondary" onclick="cargarUsuario()">Recuperar por teléfono</button>
+      </div>
+    </section>
+
+    <section id="panelUsuario" class="card hidden">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <h2 id="usuarioTitulo">Mi estacionamiento</h2>
+          <div>Saldo: <strong id="saldo">$0</strong></div>
+        </div>
+        <span class="badge ok">Usuario activo</span>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:16px">
+        <div>
+          <label>Vehículo</label>
+          <select id="vehiculo"></select>
+        </div>
+        <div>
+          <label>Zona</label>
+          <select id="zona"></select>
+        </div>
+        <div>
+          <label>Tiempo</label>
+          <select id="minutos">
+            <option value="30">30 minutos</option>
+            <option value="60" selected>1 hora</option>
+            <option value="90">1 hora 30 min</option>
+            <option value="120">2 horas</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="notice" id="costoPreview">Costo estimado: -</div>
+
+      <div class="row">
+        <button onclick="iniciarEstacionamiento()">Iniciar estacionamiento</button>
+        <button class="secondary" onclick="usarUbicacion()">Tomar ubicación</button>
+      </div>
+    </section>
+
+    <section id="activoCard" class="card hidden">
+      <h2>Estacionamiento activo</h2>
+      <div class="timer" id="timer">--:--</div>
+      <p id="activoDetalle"></p>
+      <button class="danger" onclick="finalizarActual()">Finalizar ahora</button>
+    </section>
+
+    <section id="historialCard" class="card hidden">
+      <h2>Historial</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Patente</th>
+              <th>Zona</th>
+              <th>Tiempo</th>
+              <th>Costo</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="historial"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <nav class="footer-nav">
+      <a href="/">Conductor</a>
+      <a href="/inspector">Inspector</a>
+      <a href="/admin">Admin</a>
+    </nav>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

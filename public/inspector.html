@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspector · SEM Digital</title>
+  <link rel="stylesheet" href="/styles.css">
+  <meta name="theme-color" content="#0f766e">
+</head>
+<body>
+  <header class="header">
+    <h1>Inspector</h1>
+    <p>Control de patentes en vía pública</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Control rápido</h2>
+      <div id="msg"></div>
+
+      <div class="grid grid-3">
+        <div>
+          <label>PIN inspector</label>
+          <input id="pin" type="password" placeholder="PIN">
+        </div>
+        <div>
+          <label>Patente</label>
+          <input id="patente" placeholder="Ej: AB123CD">
+        </div>
+        <div style="align-self:end">
+          <button onclick="consultar()">Consultar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultadoCard" class="card hidden">
+      <h2>Resultado</h2>
+      <div id="resultado"></div>
+    </section>
+
+    <section id="infraccionCard" class="card hidden">
+      <h2>Generar infracción</h2>
+
+      <div class="grid grid-2">
+        <div>
+          <label>Motivo</label>
+          <select id="motivo">
+            <option>Sin estacionamiento activo</option>
+            <option>Tiempo vencido</option>
+            <option>Zona incorrecta</option>
+            <option>Exceso de tiempo máximo</option>
+          </select>
+        </div>
+        <div>
+          <label>Importe</label>
+          <input id="importe" type="number" value="0">
+        </div>
+        <div>
+          <label>Calle</label>
+          <input id="calle" placeholder="Ej: Belgrano">
+        </div>
+        <div>
+          <label>Altura</label>
+          <input id="altura" placeholder="Ej: 550">
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <label>Foto</label>
+        <input id="foto" type="file" accept="image/*" capture="environment">
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <button class="danger" onclick="generarInfraccion()">Generar infracción</button>
+        <button class="secondary" onclick="tomarUbicacion()">Tomar GPS</button>
+      </div>
+    </section>
+
+    <nav class="footer-nav">
+      <a href="/">Conductor</a>
+      <a href="/inspector">Inspector</a>
+      <a href="/admin">Admin</a>
+    </nav>
+  </main>
+
+  <script src="/inspector.js"></script>
+</body>
+</html>

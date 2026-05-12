@@ -1,0 +1,16 @@
+{
+  "name": "SEM Digital",
+  "short_name": "SEM",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#0f766e",
+  "description": "Estacionamiento medido municipal desde el celular",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
